@@ -1,0 +1,13 @@
+# Large local model artifacts and caches are published to the model hub instead.
+/models/
+/datasets/
+/runs/
+/notebooks/final_model/
+/notebooks/runs/
+/.cache/
+__pycache__/
+*.py[cod]
+notebooks/.ipynb_checkpoints/
+.env
+.env.*
+!.env.example

@@ -1,0 +1,35 @@
+﻿services:
+  trainer:
+    build: .
+    container_name: llm-training
+    ports:
+      - "8888:8888"
+    gpus: all
+    volumes:
+      - ./:/workspace
+      - hf-cache:/root/.cache/huggingface
+    working_dir: /workspace
+    environment:
+      - HF_HOME=/root/.cache/huggingface
+      - TOKENIZERS_PARALLELISM=false
+    restart: unless-stopped
+
+  app:
+    build: .
+    container_name: llm-training-app
+    command: ["streamlit", "run", "/workspace/app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    ports:
+      - "8501:8501"
+    gpus: all
+    volumes:
+      - ./:/workspace
+      - hf-cache:/root/.cache/huggingface
+    working_dir: /workspace
+    environment:
+      - HF_HOME=/root/.cache/huggingface
+      - TOKENIZERS_PARALLELISM=false
+    restart: unless-stopped
+    profiles: ["app"]
+
+volumes:
+  hf-cache:

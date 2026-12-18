@@ -1,0 +1,10 @@
+transformers>=4.51,<6
+datasets>=3.0,<6
+trl==1.20.0
+peft>=0.15
+accelerate>=1.0
+huggingface_hub>=0.30
+matplotlib>=3.8
+pandas>=2.0
+streamlit>=1.40
+jinja2>=3.1.6
