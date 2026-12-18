@@ -1,3 +1,6 @@
+# Students
+- Malki Adnane   
+- Sellami Ahmed Yassine
 # MBPP Python Function Generator (GRPO)
 
 This project fine-tunes `Qwen/Qwen2.5-0.5B-Instruct` with LoRA and GRPO on the official MBPP programming split. The reward is the fraction of supplied unit tests passed; generated code is evaluated in a time-limited subprocess. The app uses the locally trained model and no paid model API.
